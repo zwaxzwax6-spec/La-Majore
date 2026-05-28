@@ -182,22 +182,20 @@
       pointer-events: none;
       background:
         linear-gradient(180deg,
-          rgba(0,0,0,0.55) 0%,
-          rgba(0,0,0,0.15) 9%,
-          rgba(0,0,0,0) 18%,
-          rgba(0,0,0,0.18) 38%,
-          rgba(0,0,0,0.22) 48%,
-          rgba(0,0,0,0) 56%,
-          rgba(0,0,0,0) 72%,
-          rgba(0,0,0,0.60) 92%,
-          rgba(0,0,0,0.85) 100%),
-        radial-gradient(ellipse 78% 50% at 50% 28%,
-          rgba(0,0,0,0) 50%,
-          rgba(0,0,0,0.18) 100%);
+          rgba(0,0,0,0.50) 0%,
+          rgba(0,0,0,0.30) 12%,
+          rgba(0,0,0,0.12) 30%,
+          rgba(0,0,0,0) 45%,
+          rgba(0,0,0,0) 68%,
+          rgba(0,0,0,0.45) 85%,
+          rgba(0,0,0,0.75) 100%),
+        radial-gradient(ellipse 90% 45% at 50% 22%,
+          rgba(0,0,0,0) 55%,
+          rgba(0,0,0,0.20) 100%);
     }
     .hero__top {
       position: absolute;
-      top: clamp(3.5rem, 7vh, 5rem);
+      top: clamp(5rem, 11vh, 7.5rem);
       left: 0;
       right: 0;
       z-index: 2;
@@ -206,7 +204,7 @@
     }
     .hero__main {
       position: absolute;
-      top: clamp(9rem, 17vh, 12rem);
+      top: clamp(8.5rem, 19vh, 13rem);
       left: 0;
       right: 0;
       z-index: 2;
@@ -224,7 +222,7 @@
       color: var(--off-white);
       text-wrap: balance;
       max-width: 980px;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
       opacity: 0;
       animation: fadeInUp 1.2s var(--ease) 0.85s forwards;
     }
@@ -237,13 +235,14 @@
       margin: 0 auto;
       color: var(--off-white);
       text-wrap: pretty;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
       opacity: 0;
       animation: fadeInUp 1.2s var(--ease) 1.15s forwards;
     }
+    .hero__sub--short { display: none; }
     .hero__ctas {
       position: absolute;
-      bottom: clamp(5rem, 14vh, 8rem);
+      bottom: clamp(3rem, 7vh, 4.5rem);
       left: 0;
       right: 0;
       z-index: 2;
@@ -268,7 +267,7 @@
       font-size: clamp(0.58rem, 0.72vw, 0.7rem);
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: rgba(242, 239, 233, 0.6);
+      color: rgba(242, 239, 233, 0.65);
       margin: 0;
       opacity: 0;
       animation: fadeInUp 1.2s var(--ease) 1.75s forwards;
@@ -342,16 +341,16 @@
       background: var(--terracotta);
       color: var(--off-white);
       border-color: var(--terracotta);
-      box-shadow: 0 4px 24px rgba(189, 124, 95, 0.25);
+      box-shadow: 0 4px 24px rgba(189, 124, 95, 0.3);
     }
     .btn--primary:hover {
       background: var(--terracotta-dark);
       border-color: var(--terracotta-dark);
       transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(189, 124, 95, 0.4);
+      box-shadow: 0 8px 32px rgba(189, 124, 95, 0.45);
     }
     .btn--ghost {
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.35);
       color: var(--off-white);
       border-color: rgba(242, 239, 233, 0.5);
       backdrop-filter: blur(8px);
@@ -981,49 +980,15 @@
     .footer__bottom-links { display: flex; gap: 1.5rem; }
 
     /* ============================================
-       WHATSAPP FAB
-       ============================================ */
-    .wa-fab {
-      position: fixed;
-      bottom: calc(1.75rem + env(safe-area-inset-bottom));
-      right: 1.75rem;
-      z-index: 60;
-      width: 60px;
-      height: 60px;
-      background: var(--terracotta);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 32px rgba(189, 124, 95, 0.4);
-      cursor: pointer;
-      transition: all 0.4s var(--ease);
-    }
-    .wa-fab:hover {
-      background: var(--terracotta-dark);
-      transform: scale(1.08);
-    }
-    .wa-fab svg { width: 30px; height: 30px; fill: var(--off-white); }
-    .wa-fab::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 999px;
-      border: 1px solid var(--terracotta);
-      opacity: 0.5;
-      animation: pulse 2.4s var(--ease) infinite;
-    }
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 0.5; }
-      100% { transform: scale(1.4); opacity: 0; }
-    }
-
-    /* ============================================
        ANIMATIONS
        ============================================ */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUpSub {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 0.82; transform: translateY(0); }
     }
     @keyframes fadeInDown {
       from { opacity: 0; transform: translateY(-16px); }
@@ -1039,34 +1004,77 @@
     }
 
     @media (max-width: 768px) {
-      .hero__top { top: clamp(5.5rem, 11vh, 7rem); }
-      .hero__main { top: clamp(12rem, 25vh, 14.5rem); }
-      .hero__eyebrow { line-height: 1.7; letter-spacing: 0.28em; }
+      /* Villa montée : vidéo agrandie (135%) et ancrée par le bas.
+         Le surplus déborde en haut (caché par overflow), la villa monte dans le viewport,
+         le bord bas de la vidéo = bord bas de la section. */
+      .hero__bg {
+        top: auto;
+        bottom: 0;
+        height: 135%;
+        object-position: center bottom;
+      }
+      /* Top marker ~10% */
+      .hero__top {
+        top: clamp(5rem, 10vh, 6.5rem);
+      }
+      /* Bloc texte centré dans la zone ciel (13vh-39vh), finit avant la villa */
+      .hero__main {
+        top: 13vh;
+        bottom: auto;
+        height: 26vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero__eyebrow {
+        line-height: 1.7;
+        letter-spacing: 0.28em;
+      }
       .hero__eyebrow-line { display: block; }
       .hero__eyebrow-sep { display: none; }
+
+      /* H1 renforcé : doit dominer le sous-titre */
       .hero__title {
-        font-size: clamp(1.7rem, 7vw, 2.5rem);
+        font-size: clamp(1.85rem, 7.5vw, 2.6rem);
         max-width: 100%;
-        line-height: 1.12;
-        margin-bottom: clamp(0.9rem, 2vh, 1.4rem);
+        line-height: 1.1;
+        margin-bottom: clamp(0.85rem, 1.8vh, 1.2rem);
       }
-      .hero__sub { font-size: 0.84rem; max-width: 100%; line-height: 1.6; }
+
+      /* Sous-titre : version courte + allégé (clairement secondaire au titre) */
+      .hero__sub--full { display: none; }
+      .hero__sub--short { display: inline; }
+      .hero__sub {
+        font-size: 0.8rem;
+        max-width: 90%;
+        line-height: 1.6;
+        opacity: 0.82;
+      }
+      /* re-cible l'opacité animée vers 0.82 au lieu de 1 */
+      .hero__sub {
+        animation-name: fadeInUpSub;
+      }
+
+      /* CTAs descendus sur la bande piscine : air au-dessus (villa) + écart footnote conservé */
       .hero__ctas {
-        bottom: clamp(5.5rem, 16vh, 7rem);
+        bottom: clamp(3rem, 7.5vh, 4.5rem);
         flex-direction: column;
         gap: 0.55rem;
       }
-      .hero__ctas .btn {
+      .btn {
         width: 100%;
         max-width: 260px;
         padding: 0.85rem 1.75rem;
         font-size: 0.68rem;
         letter-spacing: 0.2em;
       }
+
       .hero__footnote {
+        bottom: clamp(0.75rem, 1.6vh, 1rem);
         line-height: 1.7;
-        font-size: 0.56rem;
-        letter-spacing: 0.22em;
+        font-size: 0.54rem;
+        letter-spacing: 0.2em;
       }
       .nav { padding: 1rem 1.25rem; }
       .nav__cta { padding: 0.6rem 1.1rem; font-size: 0.62rem; }
@@ -1123,11 +1131,16 @@
   <header class="hero">
     <video
       class="hero__bg"
-      autoplay muted loop playsinline preload="auto"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
       aria-hidden="true"
     >
-      <source src="https://res.cloudinary.com/duia2hrlv/video/upload/v1779925757/hf_20260527_233246_0cfed073-51fd-4850-b2f1-244d1d33ba96_b89gok.mp4" type="video/mp4">
+      <source src="https://res.cloudinary.com/duia2hrlv/video/upload/v1779977274/hf_20260528_135633_b63362bd-f4f3-4b7e-bea0-2f8face8baf0_kkgd3w.mp4" type="video/mp4">
     </video>
+
     <div class="hero__veil" aria-hidden="true"></div>
 
     <div class="hero__top">
@@ -1138,7 +1151,10 @@
     <div class="hero__main">
       <div class="hero__main-content">
         <h1 class="hero__title">Votre bien mérite plus<br>qu&rsquo;une simple location.</h1>
-        <p class="hero__sub">Confiez votre patrimoine à une équipe qui le gère comme un actif. Sélection rigoureuse des locataires, transparence totale, reporting mensuel. À distance comme sur place — de Paris à Dakar.</p>
+        <p class="hero__sub">
+          <span class="hero__sub--full">Confiez votre patrimoine à une équipe qui le gère comme un actif. Sélection rigoureuse des locataires, transparence totale, reporting mensuel. À distance comme sur place — de Paris à Dakar.</span>
+          <span class="hero__sub--short">Une équipe qui gère votre patrimoine comme un actif. De Paris à Dakar.</span>
+        </p>
       </div>
     </div>
 
@@ -1536,11 +1552,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- WhatsApp FAB -->
-  <a href="https://wa.me/221787177751?text=Bonjour%2C%20je%20souhaite%20confier%20mon%20bien%20immobilier%20%C3%A0%20La%20Majore." class="wa-fab" aria-label="Contacter La Majore sur WhatsApp" target="_blank" rel="noopener">
-    <svg viewBox="0 0 32 32"><path d="M16 0C7.16 0 0 7.16 0 16c0 2.83.73 5.49 2.02 7.79L0 32l8.41-2.2A15.93 15.93 0 0 0 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.34a13.3 13.3 0 0 1-6.79-1.86l-.49-.29-5.04 1.32 1.34-4.91-.32-.5A13.34 13.34 0 1 1 16 29.34zm7.38-9.97c-.4-.2-2.4-1.18-2.77-1.32-.37-.13-.64-.2-.91.2-.27.4-1.04 1.32-1.28 1.59-.24.27-.47.3-.87.1-2.39-1.2-3.96-2.13-5.54-4.84-.42-.72.42-.67 1.2-2.22.13-.27.07-.5-.03-.7-.1-.2-.91-2.2-1.25-3.02-.33-.79-.66-.68-.91-.7l-.78-.01c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34s1.43 3.87 1.63 4.14c.2.27 2.82 4.3 6.83 6.04 2.55 1.1 3.54 1.19 4.81 1 .77-.12 2.4-.98 2.74-1.93.34-.95.34-1.76.24-1.93-.1-.18-.37-.27-.77-.47z"/></svg>
-  </a>
 
   <script>
     const nav = document.getElementById('nav');
