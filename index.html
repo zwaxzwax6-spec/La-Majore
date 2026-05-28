@@ -125,12 +125,14 @@
       padding-bottom: 0.85rem;
     }
     .nav__logo {
-      font-family: 'Bodoni Moda', serif;
-      font-weight: 500;
-      font-size: clamp(1.15rem, 1.5vw, 1.4rem);
-      letter-spacing: 0.06em;
-      color: var(--off-white);
       pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav__logo img {
+      height: clamp(28px, 3vh, 36px);
+      width: auto;
+      display: block;
     }
     .nav__cta {
       font-family: 'Archivo', sans-serif;
@@ -1111,7 +1113,9 @@
 
   <!-- ╔═══ NAV ═══╗ -->
   <nav class="nav" id="nav" aria-label="Navigation principale">
-    <a href="#" class="nav__logo">La Majore</a>
+    <a href="#" class="nav__logo" aria-label="La Majore — Accueil">
+      <img src="logo-wordmark-light.png" alt="La Majore">
+    </a>
     <a href="https://wa.me/221787177751" class="nav__cta">Nous contacter</a>
   </nav>
 
